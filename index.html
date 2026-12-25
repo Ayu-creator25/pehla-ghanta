@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pehla Ghanta Rules Desk: the first hours after online banking fraud in India</title>
+  <meta name="description" content="Public RBI rules for the first hours after online banking fraud in India: which rules apply, your report-by date, the small-value compensation estimate and where to report. Other agent sites can ask this desk.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Pehla Ghanta Rules Desk</h1>
+    <p>The public RBI rules for the first hours after online banking fraud in India, worked out for your case. It stores nothing and files nothing.</p>
+    <p id="demo-banner" class="emergency" role="status" hidden></p>
+    <p class="emergency"><strong>Lost money just now? Call 1930</strong> and tell your bank. Then come back here.</p>
+  </header>
+  <main>
+    <section aria-labelledby="case-heading">
+      <h2 id="case-heading">Check a case</h2>
+      <p>Today is <strong id="today-text"></strong> on this device. Nothing you type here leaves your browser unless you use the assistant below.</p>
+      <form id="case-form" novalidate>
+        <label>Date the money left your account <input type="date" name="txnDate" required></label>
+        <label>Amount lost, in rupees <input type="text" inputmode="numeric" name="amountInr" placeholder="20000" required></label>
+        <label>Your bank
+          <select name="bankType">
+            <option value="commercial">Public or private sector bank (for example SBI, HDFC Bank)</option>
+            <option value="small_finance">Small finance bank</option>
+            <option value="payments">Payments bank</option>
+            <option value="regional_rural">Regional rural bank (Gramin bank)</option>
+            <option value="local_area">Local area bank</option>
+            <option value="cooperative">Co-operative bank</option>
+            <option value="unsure">I am not sure</option>
+          </select>
+        </label>
+        <label>What happened
+          <select name="scenario">
+            <option value="coerced">I was pressured or scared into sending it (fake police or "digital arrest")</option>
+            <option value="stolen_credentials">Someone used my card, UPI or bank login without my approval</option>
+            <option value="bank_fault">The bank made a mistake or ignored my warnings</option>
+            <option value="voluntary">I paid willingly for something that turned out to be fake</option>
+            <option value="unsure">I am not sure</option>
+          </select>
+        </label>
+        <details>
+          <summary>More details (optional, makes the answer more exact)</summary>
+          <label>Account type
+            <select name="accountKind">
+              <option value="">Not given</option>
+              <option value="savings">Savings account</option>
+              <option value="ppi">Prepaid wallet (PPI)</option>
+              <option value="current_msme">Current account of a micro or small business</option>
+              <option value="current_individual_small">Individual's current account, small balance</option>
+              <option value="current_other">Other current account</option>
+              <option value="credit_card_upto_5l">Credit card, limit up to Rs 5 lakh</option>
+              <option value="credit_card_above_5l">Credit card, limit above Rs 5 lakh</option>
+            </select>
+          </label>
+          <label>Date you reported to the bank <input type="date" name="reportedToBankOn"></label>
+          <label>Date you reported to 1930 or cybercrime.gov.in <input type="date" name="reportedTo1930On"></label>
+          <label>Date you got the bank's message about it (older cases only) <input type="date" name="alertReceivedOn"></label>
+          <label>Money already recovered, in rupees <input type="text" inputmode="numeric" name="recoveredInr"></label>
+          <label class="check"><input type="checkbox" name="isIndividual" checked> I am an individual or a sole proprietor</label>
+          <label class="check"><input type="checkbox" name="priorCompensation"> I already received this compensation from a bank before</label>
+        </details>
+        <button type="submit">Work out my case</button>
+      </form>
+      <div id="result" class="result" tabindex="-1" hidden></div>
+    </section>
+
+    <section aria-labelledby="new-heading">
+      <h2 id="new-heading">Rules for transactions from 1 January 2027</h2>
+      <p class="small">From RBI/2026-27/167, the Third Amendment Directions of 24 June 2026, for commercial banks other than small finance, payments, regional rural and local area banks.</p>
+      <ul id="rules-new" class="rules"></ul>
+    </section>
+
+    <section aria-labelledby="old-heading">
+      <h2 id="old-heading">Rules for transactions before 1 January 2027</h2>
+      <p class="small">From the Responsible Business Conduct Directions, 2025, paragraphs 64 to 76.</p>
+      <ul id="rules-old" class="rules"></ul>
+    </section>
+
+    <section aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Where to report</h2>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <section aria-labelledby="sites-heading">
+      <h2 id="sites-heading">For other agent sites</h2>
+      <p>This desk is an open agentic website. Another site's assistant can ask it, after its visitor agrees, for <code>assess_case</code>, <code>get_rules_summary</code> and <code>get_reporting_steps</code>. They return only public rules and a result computed from what the caller sends. This desk keeps no record of any call. Its network is at <code>pehla_ghanta_rules.network.json</code> and its description at <code>agent-manifest.json</code>.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Rules Desk</h2>
+      <p>The assistant can explain which rules apply to your case, work out your dates and compensation estimate with the desk's rules, and list where to report. It cannot file a complaint or contact your bank.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not type OTPs, PINs, passwords or card numbers.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Pehla Ghanta Rules Desk. A rules-based estimate from public RBI text. It is not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now.</p>
+    <p class="small">Sources read in full: RBI/2026-27/167 (24 June 2026) and RBI/2025-26/170 (Directions 2025, updated 1 October 2026). Built for the Open Agentic Web Challenge.</p>
+  </footer>
+</body>
+</html>

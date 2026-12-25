@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pehla_ghanta_rules"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
