@@ -1,0 +1,16 @@
+{
+  "name": "refusal_bad_date_format",
+  "about": "A date that is not YYYY-MM-DD is refused.",
+  "input": {
+    "txnDate": "03/01/2027",
+    "today": "2027-01-04",
+    "amountInr": 20000,
+    "bankType": "commercial",
+    "scenario": "coerced"
+  },
+  "output": {
+    "ok": false,
+    "reason": "Give the date the money left your account as YYYY-MM-DD.",
+    "field": "txnDate"
+  }
+}
