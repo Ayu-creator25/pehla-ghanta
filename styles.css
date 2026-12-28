@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1rem; }
+button, input, select { font: inherit; padding: .7rem 1rem; margin: .4rem 0; border-radius: .5rem; border: 1px solid #888; }
+label { display: block; margin: .8rem 0; }
+input, select { display: block; width: 100%; box-sizing: border-box; }
+.big { display: block; width: 100%; min-height: 3.5rem; font-weight: 600; background: #0b5d8a; color: #fff; border: 0; }
+.warn, .due { border: 2px solid #c77700; border-radius: .5rem; padding: .5rem .8rem; }
+main:focus { outline: none; }
