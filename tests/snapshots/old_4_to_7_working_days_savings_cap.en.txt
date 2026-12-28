@@ -1,0 +1,53 @@
+=== callScript: What to say on the 1930 call ===
+Hello, I want to report an online money fraud.
+My name is [your name]. My phone number is [your phone number].
+Date of payment: 2026-12-29. Time: [time of payment].
+Amount: Rs [amount].
+What happened: [what happened, in one line]
+My bank is [bank name]. Account ending [last 4 digits of account].
+Transaction ID: [transaction ID].
+The money went to: [scammer's account or UPI ID].
+Please record my complaint and tell me the complaint number.
+
+=== bankComplaint: Complaint to your bank ===
+To: The Branch Manager / Fraud Desk, [bank name]
+Subject: Fraud complaint about a payment on 2026-12-29
+
+Dear Sir or Madam,
+I am reporting a fraud payment from my account or card ending [last 4 digits of account].
+
+Date: 2026-12-29
+Time: [time of payment]
+Amount: Rs [amount]
+Transaction ID: [transaction ID]
+Paid to: [scammer's account or UPI ID]
+What happened: [what happened, in one line]
+Complaint number from 1930 or cybercrime.gov.in, if any: [complaint number]
+
+Please:
+1. Register this complaint and give me the complaint number, date and time.
+2. Block any further debits that I did not approve, and secure my account.
+3. If the rules apply to my case, give the shadow reversal, a temporary credit (paragraph 72).
+4. Tell me in writing how you classify this case, and why.
+
+RBI rules: RBI/2025-26/170, paragraphs 66, 68(1).
+
+Yours faithfully,
+[your name]
+Phone: [your phone number]
+
+=== familyMessage: Message for your family ===
+[family member's name], I may have lost money in a fraud on 2026-12-29. Please stay calm. Do not send any more money to anyone who calls or messages about this. Never share an OTP, PIN or password. Real police never arrest anyone on a video call. If a call scares you, hang up and call 1930. - [your name]
+
+=== compensationApplication: not applicable ===
+
+=== checklist: Your checklist ===
+[ ] Report to your bank now through its 24x7 channel
+[ ] Call 1930 or file at cybercrime.gov.in (check the official site)
+[ ] Keep the evidence
+[ ] Last day to report and pay nothing (if neither you nor the bank was at fault): 2027-01-01 (this date has passed)
+[ ] Last day to report and pay only a limited amount (same case): 2027-01-06
+[ ] Bank's temporary credit is due by: 2027-01-18
+[ ] Bank must answer by: 2027-04-05
+
+This is a rules-based estimate from public RBI text, not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now.
