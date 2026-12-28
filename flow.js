@@ -44,6 +44,6 @@ export function draftDetails(sent, typed) {
 }
 
 /** "2027-01-08" as "8 January 2027". */
-export function niceDate(iso) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export function niceDate(iso, lang = "en") {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }

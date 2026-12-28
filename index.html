@@ -10,14 +10,15 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <button id="lang" type="button"></button>
     <h1>Pehla Ghanta</h1>
-    <p class="warn"><strong>Just lost money? Call 1930 and tell your bank now.</strong></p>
+    <p class="warn"><strong data-t="banner">Just lost money? Call 1930 and tell your bank now.</strong></p>
     <p id="demo"></p>
     <main id="app" tabindex="-1"></main>
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask the assistant (needs your AI key)</h2>
-      <p>Chat in English or Hindi. It asks the Rules Desk for dates only after you agree. It cannot file a complaint or contact your bank.</p>
-      <p class="assistant-note">Your chat messages go to the LLM provider you choose in the settings below. Do not type OTPs, PINs, passwords or card numbers.</p>
+      <h2 id="assistant-heading" data-t="helpTitle">Ask the assistant (needs your AI key)</h2>
+      <p data-t="helpIntro">Chat in English or Hindi. It asks the Rules Desk for dates only after you agree. It cannot file a complaint or contact your bank.</p>
+      <p class="assistant-note" data-t="helpNote">Your chat messages go to the LLM provider you choose in the settings below. Do not type OTPs, PINs, passwords or card numbers.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>

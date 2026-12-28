@@ -31,3 +31,11 @@ test("the compensation form gets the amount paid", () => {
 });
 
 test("dates read as words", () => assert.equal(niceDate("2027-01-08"), "8 January 2027"));
+
+test("no digit sits right before a Hindi full stop (\"4।\" reads like 41)", async () => {
+  const { t } = await import("../i18n.js");
+  const made = buildDrafts({ assessment: load("new_coerced_window_open"), details: { amountInr: 20000 }, lang: "hi" });
+  const texts = [t("hi", "days", { date: "8", weekday: "x", days: 4 }), t("hi", "estimate", { amount: "17,000" }),
+    ...Object.values(made).filter(Boolean).map((draft) => draft.text)];
+  for (const text of texts) assert.doesNotMatch(text, /\d।/);
+});
