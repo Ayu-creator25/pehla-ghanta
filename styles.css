@@ -6,3 +6,8 @@ input, select { display: block; width: 100%; box-sizing: border-box; }
 .big { display: block; width: 100%; min-height: 3.5rem; font-weight: 600; background: #0b5d8a; color: #fff; border: 0; }
 .warn, .due { border: 2px solid #c77700; border-radius: .5rem; padding: .5rem .8rem; }
 main:focus { outline: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+details { border: 1px solid #888; border-radius: .5rem; padding: .5rem .8rem; margin: .6rem 0; }
+summary { font-weight: 600; cursor: pointer; }
+button + button { margin-left: .5rem; }
+button.big + button { margin-left: 0; }

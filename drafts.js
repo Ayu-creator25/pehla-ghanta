@@ -19,6 +19,8 @@ const TEXT = {
     how: {
       fraudulent_ebt_coercion: "I was scared or pressured into sending the money.",
       unclear_voluntary: "I paid willingly, and later found it was fake.",
+      stolen_credentials: "Someone used my card, UPI or login without my approval.",
+      bank_fault: "I believe this happened because of a mistake by the bank.",
     },
     netLoss: "Money lost (after any money got back): {amount}",
     amount: "Amount: {amount}",
@@ -92,6 +94,8 @@ const TEXT = {
     how: {
       fraudulent_ebt_coercion: "मुझे डराकर या दबाव डालकर पैसे भिजवाए गए।",
       unclear_voluntary: "मैंने अपनी मर्ज़ी से पैसे दिए, बाद में पता चला कि यह धोखा था।",
+      stolen_credentials: "मेरी मंज़ूरी के बिना किसी ने मेरा कार्ड, UPI या लॉगिन इस्तेमाल किया।",
+      bank_fault: "मुझे लगता है कि यह बैंक की गलती से हुआ।",
     },
     netLoss: "गया पैसा (वापस मिला पैसा घटाकर): {amount}",
     amount: "रकम: {amount}",
@@ -156,6 +160,12 @@ const TEXT = {
       },
     },
   },
+};
+
+/** The visitor's own answer (details.scenario) to a `how` sentence. "unsure" has none. */
+const SAID = {
+  coerced: "fraudulent_ebt_coercion", voluntary: "unclear_voluntary",
+  stolen_credentials: "stolen_credentials", bank_fault: "bank_fault",
 };
 
 /** Matches engine action titles, so the Hindi checklist keeps the engine's order. */
@@ -258,7 +268,7 @@ function application(a, words, vars, money) {
   const comp = a.compensation;
   if (!comp?.applies) return null;
   const c = words.comp;
-  const values = { ...vars, gross: words.ph.amount, net: money(comp.netLossInr), estimate: money(comp.estimateInr) };
+  const values = { ...vars, net: money(comp.netLossInr), estimate: money(comp.estimateInr) };
   const parts = [c.note, fill(c.head, values), fill(c.facts, values), fill(c.ask, values)];
   if (comp.conditionalOnReporting) {
     const deadline = a.deadlines.find((d) => d.id === "report_bank_1930")?.date ?? words.ph.date;
@@ -283,14 +293,17 @@ export function buildDrafts({ assessment, details = {}, lang = "en" }) {
   const words = TEXT[code];
   const money = (n) => fill(words.rs, { n: Number(n).toLocaleString("en-IN") });
   const net = assessment.compensation?.netLossInr;
+  const amount = Number(details?.amountInr);
+  const gross = amount > 0 && Number.isFinite(amount) ? money(amount) : null;
   const vars = {
+    gross: gross ?? words.ph.amount,
     ...fields(details ?? {}, words),
     date: /\d{4}-\d{2}-\d{2}/.exec(assessment.transaction)?.[0] ?? words.ph.date,
     time: words.ph.time,
-    how: words.how[assessment.verdict.classification] ?? words.ph.what,
+    how: words.how[SAID[details?.scenario]] ?? words.how[assessment.verdict.classification] ?? words.ph.what,
     // The assessment has no transaction amount, only the net loss (new rules).
     amountLine: net === undefined
-      ? fill(words.amount, { amount: fill(words.rs, { n: words.ph.amount }) })
+      ? fill(words.amount, { amount: gross ?? fill(words.rs, { n: words.ph.amount }) })
       : fill(words.netLoss, { amount: money(net) }),
   };
   const draft = (key, text) => ({ title: words.titles[key], text, reviewNeeded: code === "hi" });

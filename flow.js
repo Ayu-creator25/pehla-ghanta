@@ -34,3 +34,16 @@ export class RulesDeskClient {
     }
   }
 }
+
+export const DETAIL_KEYS = ["fullName", "bankName", "accountLast4", "transactionId", "scammerAccountOrUpi",
+  "complaintNumber", "phoneNumber", "familyName"];
+
+/** What buildDrafts gets: typed details, plus the amount and answer that were sent to the desk. */
+export function draftDetails(sent, typed) {
+  return { ...typed, amountInr: sent.amountInr, scenario: sent.scenario };
+}
+
+/** "2027-01-08" as "8 January 2027". */
+export function niceDate(iso) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
