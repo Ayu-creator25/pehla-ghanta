@@ -2,7 +2,7 @@
 import { RulesDeskClient, DESK, DETAIL_KEYS, draftDetails, niceDate } from "./flow.js";
 import { buildDrafts } from "./drafts.js";
 import { t } from "./i18n.js";
-import { deskText, actionText } from "./lang.js";
+import { deskText, actionText, notes } from "./lang.js";
 
 let lang = "en";
 let current = () => start(); // redraws the screen in view, for the language switch
@@ -129,8 +129,9 @@ function result(r, sent) {
   }
   nodes.push(el("h3", T("todo")), list(r.actions.map((a) => actionText(lang, a))),
     button("drafts", () => drafts(r, sent), "big"));
-  nodes.push(el("h3", T("notes")), list([r.scope.note, ...r.warnings, ...r.assumptions].filter(Boolean).map(D)),
-    el("p", D(r.disclaimer)), button("again", start));
+  const lines = notes(r);
+  if (lines.length) nodes.push(el("h3", T("notes")), list(lines.map(D)));
+  nodes.push(el("p", D(r.disclaimer)), button("again", start));
   show(...nodes);
 }
 

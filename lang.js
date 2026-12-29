@@ -9,3 +9,8 @@ export function deskText(lang, text) {
 export function actionText(lang, { title, detail }) {
   return `${deskText(lang, title)}${lang === "hi" ? "। " : ". "}${deskText(lang, detail)}`;
 }
+
+/** "Please note" lines: each once, and none that repeats the text under the headline. */
+export function notes(r) {
+  return [...new Set([r.scope.note, ...r.warnings, ...r.assumptions])].filter((x) => x && x !== r.verdict.detail);
+}

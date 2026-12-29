@@ -45,3 +45,9 @@ test("compensation text is not passed off as the bank's form", () => {
   assert.match(text, /NOT the bank's form/);
   assert.match(text, /false or repeated/);
 });
+
+test("a note is shown once, and not when it is already under the headline", async () => {
+  const { notes } = await import("../lang.js");
+  const r = { scope: { note: "A" }, verdict: { detail: "A" }, warnings: ["A", "B"], assumptions: ["B", "C"] };
+  assert.deepEqual(notes(r), ["B", "C"]);
+});
