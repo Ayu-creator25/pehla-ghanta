@@ -39,3 +39,9 @@ test("no digit sits right before a Hindi full stop (\"4।\" reads like 41)", as
     ...Object.values(made).filter(Boolean).map((draft) => draft.text)];
   for (const text of texts) assert.doesNotMatch(text, /\d।/);
 });
+
+test("compensation text is not passed off as the bank's form", () => {
+  const text = buildDrafts({ assessment: load("new_coerced_window_open"), details: {} }).compensationApplication.text;
+  assert.match(text, /NOT the bank's form/);
+  assert.match(text, /false or repeated/);
+});

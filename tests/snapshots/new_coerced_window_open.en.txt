@@ -38,8 +38,8 @@ Phone: 9000000000
 === familyMessage: Message for your family ===
 Ravi, I may have lost money in a fraud on 2027-01-03. Please stay calm. Do not send any more money to anyone who calls or messages about this. Never share an OTP, PIN or password. Real police never arrest anyone on a video call. If a call scares you, hang up and call 1930. - Asha Test
 
-=== compensationApplication: Compensation application (draft) ===
-Your bank gives its own form (Annex II(1)). Copy these details into it.
+=== compensationApplication: Details for the compensation form ===
+This is NOT the bank's form. Ask your bank for its Annex II(1) form and use these details to fill it.
 
 To: Example Bank
 Subject: Small-value compensation for a fraud payment on 2027-01-03
@@ -56,17 +56,16 @@ Complaint number from 1930 or cybercrime.gov.in: TEST-0001 [check this is not th
 Date reported to bank: [date]
 Date reported to 1930 or cybercrime.gov.in: [date]
 
-Please consider my case for compensation under paragraph 76T. A rules-based estimate is Rs 17,000. I understand that the bank decides if it applies and how much is paid.
+Please consider my case for compensation under paragraph 76T. A rules-based estimate is Rs 17,000. I understand that the bank decides if my claim is genuine and qualifies, and that the amount follows RBI's formula.
 
 [Send this only if you reported to your bank AND to 1930 or cybercrime.gov.in by 2027-01-08.]
 
-Declaration (read before you sign):
-1. I have not received this compensation before, from any bank.
-2. If I am later paid more than is due, the bank may debit the extra amount.
-3. What I have written here is true.
+The bank's form asks you to declare (read its exact words before you sign):
+1. I have not taken this compensation before, from any bank.
+2. If my claim is found false or repeated, I must return the compensation.
+3. If money is later recovered into my account, the bank may take back what I received above the amount I lost.
 
-Signature:
-Date:
+The bank's form also asks for your branch, full account or card number, the date and amount of the bank's advice, your customer ID, address and signature. Write these only on the bank's form.
 
 === checklist: Your checklist ===
 [ ] Report by 2027-01-08 (Friday). Do not wait for the last day.
@@ -77,7 +76,7 @@ Date:
 [ ] Report the scammer's number, if it was a call, SMS or WhatsApp (check the official site)
 [ ] Bank must answer by: 2027-02-18 (if you report today)
 
-Possible compensation: Rs 17,000. This is an estimate. Your bank decides.
+Possible compensation: Rs 17,000. Only if the bank finds you were negligent and the claim is genuine.
 It holds only if you report to your bank AND to 1930 in time.
 
 This is a rules-based estimate from public RBI text, not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now.

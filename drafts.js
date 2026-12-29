@@ -13,7 +13,7 @@ const TEXT = {
     rs: "Rs {n}",
     titles: {
       callScript: "What to say on the 1930 call", bankComplaint: "Complaint to your bank",
-      familyMessage: "Message for your family", compensationApplication: "Compensation application (draft)",
+      familyMessage: "Message for your family", compensationApplication: "Details for the compensation form",
       checklist: "Your checklist",
     },
     how: {
@@ -50,13 +50,13 @@ const TEXT = {
     },
     family: "{familyName}, I may have lost money in a fraud on {date}. Please stay calm. Do not send any more money to anyone who calls or messages about this. Never share an OTP, PIN or password. Real police never arrest anyone on a video call. If a call scares you, hang up and call 1930. - {fullName}",
     comp: {
-      note: "Your bank gives its own form (Annex II(1)). Copy these details into it.",
+      note: "This is NOT the bank's form. Ask your bank for its Annex II(1) form and use these details to fill it.",
       head: "To: {bankName}\nSubject: Small-value compensation for a fraud payment on {date}",
       facts: "Name: {fullName}\nPhone: {phoneNumber}\nAccount ending: {accountLast4}\nTransaction ID: {transactionId}\nDate of payment: {date}\nAmount of payment: {gross}\nMoney got back: [amount got back, or 0]\nNet loss: {net}\nComplaint number from 1930 or cybercrime.gov.in: {complaintNumber} [check this is not the bank's number]\nDate reported to bank: [date]\nDate reported to 1930 or cybercrime.gov.in: [date]",
-      ask: "Please consider my case for compensation under paragraph 76T. A rules-based estimate is {estimate}. I understand that the bank decides if it applies and how much is paid.",
+      ask: "Please consider my case for compensation under paragraph 76T. A rules-based estimate is {estimate}. I understand that the bank decides if my claim is genuine and qualifies, and that the amount follows RBI's formula.",
       condition: "[Send this only if you reported to your bank AND to 1930 or cybercrime.gov.in by {deadline}.]",
-      declare: "Declaration (read before you sign):\n1. I have not received this compensation before, from any bank.\n2. If I am later paid more than is due, the bank may debit the extra amount.\n3. What I have written here is true.",
-      end: "Signature:\nDate:",
+      declare: "The bank's form asks you to declare (read its exact words before you sign):\n1. I have not taken this compensation before, from any bank.\n2. If my claim is found false or repeated, I must return the compensation.\n3. If money is later recovered into my account, the bank may take back what I received above the amount I lost.",
+      end: "The bank's form also asks for your branch, full account or card number, the date and amount of the bank's advice, your customer ID, address and signature. Write these only on the bank's form.",
     },
     list: {
       reportBy: "Report by {date} ({weekday}). Do not wait for the last day.",
@@ -71,7 +71,7 @@ const TEXT = {
       ifToday: " (if you report today)",
       hasPassed: " (this date has passed)",
       outOfScope: "Your type of bank has its own rules, which this tool has not read. Ask your bank for its policy.",
-      money: "Possible compensation: {estimate}. This is an estimate. Your bank decides.",
+      money: "Possible compensation: {estimate}. Only if the bank finds you were negligent and the claim is genuine.",
       onlyIf: "It holds only if you report to your bank AND to 1930 in time.",
       official: " (check the official site)",
       actions: {},
@@ -88,7 +88,7 @@ const TEXT = {
     rs: "{n} रुपये",
     titles: {
       callScript: "1930 पर कॉल में क्या बोलें", bankComplaint: "बैंक को शिकायत",
-      familyMessage: "घर वालों के लिए संदेश", compensationApplication: "मुआवज़े का आवेदन (मसौदा)",
+      familyMessage: "घर वालों के लिए संदेश", compensationApplication: "मुआवज़े के फ़ॉर्म के लिए जानकारी",
       checklist: "आपकी सूची",
     },
     how: {
@@ -128,10 +128,10 @@ const TEXT = {
       note: "बैंक अपना फ़ॉर्म (Annex II(1)) देता है। ये बातें उसमें भरें।",
       head: "सेवा में: {bankName}\nविषय: {date} के धोखाधड़ी वाले भुगतान के लिए छोटी रकम का मुआवज़ा",
       facts: "नाम: {fullName}\nफ़ोन: {phoneNumber}\nखाते के आख़िरी अंक: {accountLast4}\nट्रांज़ैक्शन ID: {transactionId}\nभुगतान की तारीख: {date}\nभुगतान की रकम: {gross}\nवापस मिला पैसा: [वापस मिली रकम, या 0]\nअसल नुकसान: {net}\n1930 या cybercrime.gov.in का शिकायत नंबर: {complaintNumber} [जाँच लें कि यह बैंक वाला नंबर नहीं है]\nबैंक को बताने की तारीख: [तारीख]\n1930 या cybercrime.gov.in पर बताने की तारीख: [तारीख]",
-      ask: "कृपया पैरा 76T के तहत मेरे मामले में मुआवज़े पर विचार करें। नियमों के हिसाब से अनुमान {estimate} है। मैं समझता/समझती हूँ कि यह लागू होगा या नहीं, और कितना मिलेगा, यह बैंक तय करेगा।",
+      ask: "कृपया पैरा 76T के तहत मेरे मामले में मुआवज़े पर विचार करें। नियमों के हिसाब से अनुमान {estimate} है। मैं समझता/समझती हूँ कि दावा सच्चा है और लागू होता है या नहीं, यह बैंक तय करेगा, और रकम RBI के फ़ॉर्मूले से तय होती है।",
       condition: "[इसे तभी भेजें जब आपने {deadline} तक बैंक को और 1930 या cybercrime.gov.in पर, दोनों जगह बताया हो।]",
-      declare: "घोषणा (दस्तखत से पहले पढ़ें):\n1. मुझे किसी भी बैंक से यह मुआवज़ा पहले नहीं मिला है।\n2. अगर बाद में पता चले कि मुझे हक़ से ज़्यादा पैसा मिला है, तो बैंक वह अतिरिक्त रकम काट सकता है।\n3. यहाँ लिखी बातें सच हैं।",
-      end: "दस्तखत:\nतारीख:",
+      declare: "बैंक के फ़ॉर्म में आपको ये बातें माननी होती हैं (दस्तखत से पहले उसके शब्द पढ़ें):\n1. मैंने किसी भी बैंक से यह मुआवज़ा पहले नहीं लिया है।\n2. अगर मेरा दावा झूठा या दोबारा किया हुआ निकला, तो मुझे मुआवज़ा लौटाना होगा।\n3. अगर बाद में पैसा वापस मेरे खाते में आया, तो बैंक मेरे नुकसान से ज़्यादा मिली रकम वापस ले सकता है।",
+      end: "बैंक के फ़ॉर्म में शाखा, पूरा खाता या कार्ड नंबर, बैंक की सूचना की तारीख और रकम, ग्राहक ID, पता और दस्तखत भी लगते हैं। ये सिर्फ़ बैंक के फ़ॉर्म पर लिखें।",
     },
     list: {
       reportBy: "{date} तक शिकायत करें। आख़िरी दिन का इंतज़ार न करें।",
@@ -146,7 +146,7 @@ const TEXT = {
       ifToday: " (अगर आप आज शिकायत करें)",
       hasPassed: " (यह तारीख निकल चुकी है)",
       outOfScope: "आपके बैंक जैसे बैंकों के नियम अलग हैं, जो इस टूल ने नहीं पढ़े। अपने बैंक से उसकी नीति पूछें।",
-      money: "मुआवज़ा मिल सकता है: {estimate}। यह सिर्फ़ अनुमान है। फ़ैसला बैंक करेगा।",
+      money: "मुआवज़ा मिल सकता है: {estimate}। सिर्फ़ तब, जब बैंक आपकी लापरवाही माने और दावा सच्चा पाए।",
       onlyIf: "यह तभी, जब आप बैंक को और 1930 पर, दोनों जगह समय पर बताएँ।",
       official: " (सरकारी वेबसाइट पर जाँचें)",
       actions: {
