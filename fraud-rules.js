@@ -1,7 +1,7 @@
 // Pehla Ghanta rules engine. Plain code, no network, no LLM. Every rule cites the RBI paragraph it comes from.
 // Sources read in full: RBI/2026-27/167 (Third Amendment Directions, 24 Jun 2026, applies to transactions on or after 1 Jan 2027)
 // and RBI/2025-26/170 (Responsible Business Conduct Directions 2025, updated 1 Oct 2026), paragraphs 64-76, for earlier transactions.
-export const ENGINE_VERSION = "2026-12-24.1";
+export const ENGINE_VERSION = "2026-12-29.1";
 export const NEW_REGIME_START = "2027-01-01";
 export const SOURCES = {
   new: { id: "RBI/2026-27/167", title: "Responsible Business Conduct Third Amendment Directions, 2026", date: "2026-06-24", applies: "electronic banking transactions on or after 2027-01-01" },
@@ -159,6 +159,12 @@ export function assessCase(input) {
     if (compensation.applies) actions.push({ order: actions.length + 1, title: "Ask the bank for the small-value compensation form", detail: "If the bank is satisfied the complaint is genuine it must give you the application form (Annex II(1)). It needs your 1930 or portal complaint number.", urgency: "soon", ref: "76T(4), Annex II(1)" });
     actions.push({ order: actions.length + 1, title: "Report the scammer's number, if it was a call, SMS or WhatsApp", detail: "Sanchar Saathi 'Chakshu' (sancharsaathi.gov.in) takes reports of suspected fraud communication. Check the official site for the current steps.", urgency: "later", ref: "secondary source, check official site" });
     assumptions.push("Day counting: the transaction day is day 0 and the 5 calendar days run from the date of the transaction (76M, 76T). The text does not say more, so do not wait for the last day.");
+  } else if (i.bankType !== "commercial") {
+    scope = { inScope: false, note: "The 2025 directions apply to commercial banks other than small finance banks, payments banks, regional rural banks and local area banks (RBI/2025-26/170). Your bank type has its own directions, which this tool has not read. Ask your bank for its customer protection policy, and report to your bank and 1930 now." };
+    verdict = { headline: "These RBI rules may not cover your bank, so no dates or amounts are worked out.", classification: "old_rules", detail: "The 2025 directions apply to commercial banks other than small finance banks, payments banks, regional rural banks and local area banks (RBI/2025-26/170). Your bank type has its own directions, which this tool has not read. Ask your bank for its customer protection policy, and report to your bank and 1930 now.", likelyLiabilityInr: null, workingDaysUsed: null, windowOpen: null };
+    actions.push({ order: 1, title: "Report to your bank now through its 24x7 channel", detail: "Get the complaint number.", urgency: "now", ref: "check your bank's policy" });
+    actions.push({ order: 2, title: "Call 1930 or file at cybercrime.gov.in", detail: "Banks are told to advise customers to do this at the earliest. It also helps trace and hold the money.", urgency: "now", ref: "secondary source, check official site" });
+    actions.push({ order: 3, title: "Keep the evidence", detail: "Messages, call logs, UPI history, bank alerts and complaint numbers.", urgency: "today", ref: "evidence" });
   } else {
     // Old rules: RBI/2025-26/170 paras 67-73.
     const alertDay = i.alertReceivedOn ? parseDate(i.alertReceivedOn) : txn;
@@ -182,8 +188,8 @@ export function assessCase(input) {
       else if (wdUsed <= 7) { liability = Math.min(i.amountInr, capInr); tier = `Third-party breach reported in 4 to 7 working days: you pay the lower of the amount and Rs ${capInr.toLocaleString("en-IN")} (68(2), Table 1).`; }
       else { liability = null; tier = "Reported after 7 working days: the bank's board-approved policy decides (69)."; }
       if (i.scenario === "stolen_credentials") warnings.push("If the bank finds you shared a PIN, OTP or password, that is customer negligence: you bear the whole loss until you report, and the bank bears loss after your report (68(1)).");
-    } else { liability = null; tier = "Under the old rules, a payment you approved yourself is usually treated as customer negligence: you bear the loss until you report, and loss after your report is the bank's (68(1)). The old text does not mention coercion, so the bank decides."; }
-    verdict = { headline: tier, classification: "old_rules", detail: "These are the rules for transactions before 1 January 2027. The small-value compensation scheme does not exist for them.", likelyLiabilityInr: liability, workingDaysUsed: wdUsed, windowOpen: today <= z7 };
+    } else { liability = null; tier = "The old rules (paragraphs 64 to 76) do not say how to treat a payment you approved under pressure or made willingly. The bank decides. Report now."; }
+    verdict = { headline: tier, classification: "old_rules", detail: !i.alertReceivedOn && (i.scenario === "stolen_credentials" || i.scenario === "unsure") ? "These are the rules for transactions before 1 January 2027. You did not give the day the bank's message came, so this assumes it came on the day you paid. The small-value compensation scheme does not exist for them." : "These are the rules for transactions before 1 January 2027. The small-value compensation scheme does not exist for them.", likelyLiabilityInr: liability, workingDaysUsed: wdUsed, windowOpen: today <= z7 };
     if (fmt(today) >= NEW_REGIME_START) warnings.push("Today is after 1 January 2027, but a transaction before that date stays under the old rules.");
     actions.push({ order: 1, title: "Report to your bank now through its 24x7 channel", detail: "Get the complaint number. Loss after you report is the bank's.", urgency: "now", ref: "66, 68(1)" });
     actions.push({ order: 2, title: "Call 1930 or file at cybercrime.gov.in", detail: "Banks are told to advise customers to do this at the earliest. It also helps trace and hold the money.", urgency: "now", ref: "secondary source, check official site" });
@@ -213,7 +219,7 @@ export function rulesSummary() {
     oldRules: [
       { ref: "67(1)", text: "Zero liability for contributory fraud, negligence or deficiency of the bank, whether or not reported." },
       { ref: "67(2)", text: "Zero liability for a third-party breach reported within 3 working days of receiving the bank's communication." },
-      { ref: "68(2), Table 1", text: "Reported in 4 to 7 working days: liability is the lower of the transaction value and Rs 5,000 (savings), Rs 10,000 (PPI, MSME current, small individual current, credit card up to Rs 5 lakh) or Rs 25,000 (other current, credit card above Rs 5 lakh)." },
+      { ref: "68(2), Table 1", text: "Reported in 4 to 7 working days: liability is the lower of the transaction value and Rs 5,000 (savings), Rs 10,000 (PPI and gift cards; MSME current, cash credit or overdraft; individual current, cash credit or overdraft with average balance or limit up to Rs 25 lakh; credit card up to Rs 5 lakh) or Rs 25,000 (other current, cash credit or overdraft; credit card above Rs 5 lakh)." },
       { ref: "69", text: "After 7 working days, the bank's board-approved policy decides." },
       { ref: "68(1)", text: "Customer negligence such as sharing credentials: the customer bears the loss until reporting; the bank bears later loss." },
       { ref: "72, 73", text: "Shadow reversal within 10 working days of notification; complaint resolved within 90 days." },

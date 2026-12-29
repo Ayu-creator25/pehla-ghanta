@@ -139,3 +139,16 @@ test("the rules summary names both sources and paragraph numbers", () => {
   assert.ok(s.newRules.some((x) => x.ref === "76T"));
   assert.ok(s.oldRules.some((x) => x.ref.includes("Table 1")));
 });
+
+test("old rules: excluded bank types get no dates or amounts", () => {
+  const r = assessCase({ txnDate: "2026-12-20", amountInr: 20000, bankType: "cooperative", scenario: "stolen_credentials", today: "2026-12-29" });
+  assert.equal(r.scope.inScope, false);
+  assert.equal(r.verdict.likelyLiabilityInr, null);
+  assert.deepEqual(r.deadlines, []);
+});
+
+test("old rules: no negligence claim for an approved payment, and an assumed alert date is said", () => {
+  const base = { txnDate: "2026-12-20", amountInr: 20000, bankType: "commercial", today: "2026-12-29" };
+  assert.doesNotMatch(assessCase({ ...base, scenario: "coerced" }).verdict.headline, /negligence/i);
+  assert.match(assessCase({ ...base, scenario: "stolen_credentials" }).verdict.detail, /assumes/);
+});

@@ -11,4 +11,7 @@ Anyone who needs a change outside their own files writes it here (or in the hand
 
 ## Done
 
+### CR-2 (2026-12-29, approved by the owner)
+Fixes from QA_REPORT_GPT-6: old rules now out of scope for excluded bank types; no "usually negligence" claim; says when the alert date is assumed; negligence condition shown with the estimate; full Table 1 wording. Sentences changed, data shape unchanged. Engine 2026-12-29.1, fixtures regenerated.
+
 (none yet)

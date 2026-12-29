@@ -11,7 +11,7 @@
   },
   "output": {
     "ok": true,
-    "engineVersion": "2026-12-24.1",
+    "engineVersion": "2026-12-29.1",
     "regime": {
       "id": "old_pre2027",
       "source": {
@@ -30,7 +30,7 @@
     "verdict": {
       "headline": "Third-party breach reported within 3 working days: zero liability (67(2)).",
       "classification": "old_rules",
-      "detail": "These are the rules for transactions before 1 January 2027. The small-value compensation scheme does not exist for them.",
+      "detail": "These are the rules for transactions before 1 January 2027. You did not give the day the bank's message came, so this assumes it came on the day you paid. The small-value compensation scheme does not exist for them.",
       "likelyLiabilityInr": 0,
       "workingDaysUsed": 1,
       "windowOpen": true

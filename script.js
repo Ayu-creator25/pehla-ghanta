@@ -184,7 +184,7 @@ class RulesView {
     box.append(table);
     if (r.compensation) {
       const c = r.compensation;
-      box.append(RulesView.el("h4", c.applies ? `Small-value compensation estimate: Rs ${c.estimateInr.toLocaleString("en-IN")}${c.conditionalOnReporting ? " (only if you report to the bank and to 1930 in time)" : ""}` : "Small-value compensation: not available on these facts"));
+      box.append(RulesView.el("h4", c.applies ? `Only if the bank finds you were negligent and the claim is genuine. Small-value compensation estimate: Rs ${c.estimateInr.toLocaleString("en-IN")}${c.conditionalOnReporting ? " (only if you report to the bank and to 1930 in time)" : ""}` : "Small-value compensation: not available on these facts"));
       const list = RulesView.el("ul");
       for (const cond of c.conditions) {
         list.append(RulesView.el("li", `${cond.met ? "Met" : "Not met"}: ${cond.text}`, cond.met ? "met" : "unmet"));
