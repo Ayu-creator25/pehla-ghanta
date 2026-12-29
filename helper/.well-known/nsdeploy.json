@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pehla_ghanta_helper",
+      "front_man": "helper_assistant",
+      "aliases": [
+        "pehla_ghanta_helper",
+        "helper_assistant"
+      ],
+      "url": "pehla_ghanta_helper"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

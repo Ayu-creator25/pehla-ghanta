@@ -1,0 +1,82 @@
+=== callScript: What to say on the 1930 call ===
+Hello, I want to report an online money fraud.
+My name is Asha Test. My phone number is 9000000000.
+Date of payment: 2027-01-03. Time: [time of payment].
+Money lost (after any money got back): Rs 20,000.
+What happened: I was scared or pressured into sending the money.
+My bank is Example Bank. Account ending 4321.
+Transaction ID: 123456789012.
+The money went to: fraudster@upi.
+Please record my complaint and tell me the complaint number.
+
+=== bankComplaint: Complaint to your bank ===
+To: The Branch Manager / Fraud Desk, Example Bank
+Subject: Fraud complaint about a payment on 2027-01-03
+
+Dear Sir or Madam,
+I am reporting a fraud payment from my account or card ending 4321.
+
+Date: 2027-01-03
+Time: [time of payment]
+Money lost (after any money got back): Rs 20,000
+Transaction ID: 123456789012
+Paid to: fraudster@upi
+What happened: I was scared or pressured into sending the money.
+Complaint number from 1930 or cybercrime.gov.in, if any: TEST-0001
+
+Please:
+1. Register this complaint and give me the complaint number, date and time.
+2. Block any further debits that I did not approve, and secure my account.
+3. Tell me in writing how you classify this case, and why.
+
+RBI rules: RBI/2026-27/167, paragraphs 76G, 76I, 76J, 76O.
+
+Yours faithfully,
+Asha Test
+Phone: 9000000000
+
+=== familyMessage: Message for your family ===
+Ravi, I may have lost money in a fraud on 2027-01-03. Please stay calm. Do not send any more money to anyone who calls or messages about this. Never share an OTP, PIN or password. Real police never arrest anyone on a video call. If a call scares you, hang up and call 1930. - Asha Test
+
+=== compensationApplication: Details for the compensation form ===
+This is NOT the bank's form. Ask your bank for its Annex II(1) form and use these details to fill it.
+
+To: Example Bank
+Subject: Small-value compensation for a fraud payment on 2027-01-03
+
+Name: Asha Test
+Phone: 9000000000
+Account ending: 4321
+Transaction ID: 123456789012
+Date of payment: 2027-01-03
+Amount of payment: [amount]
+Money got back: [amount got back, or 0]
+Net loss: Rs 20,000
+Complaint number from 1930 or cybercrime.gov.in: TEST-0001 [check this is not the bank's number]
+Date reported to bank: [date]
+Date reported to 1930 or cybercrime.gov.in: [date]
+
+Please consider my case for compensation under paragraph 76T. A rules-based estimate is Rs 17,000. I understand that the bank decides if my claim is genuine and qualifies, and that the amount follows RBI's formula.
+
+[Send this only if you reported to your bank AND to 1930 or cybercrime.gov.in by 2027-01-08.]
+
+The bank's form asks you to declare (read its exact words before you sign):
+1. I have not taken this compensation before, from any bank.
+2. If my claim is found false or repeated, I must return the compensation.
+3. If money is later recovered into my account, the bank may take back what I received above the amount I lost.
+
+The bank's form also asks for your branch, full account or card number, the date and amount of the bank's advice, your customer ID, address and signature. Write these only on the bank's form.
+
+=== checklist: Your checklist ===
+[ ] Report by 2027-01-08 (Friday). Do not wait for the last day.
+[ ] Call 1930 or file at cybercrime.gov.in
+[ ] Report to your bank through its 24x7 channel
+[ ] Keep the evidence
+[ ] Ask the bank for the small-value compensation form
+[ ] Report the scammer's number, if it was a call, SMS or WhatsApp (check the official site)
+[ ] Bank must answer by: 2027-02-18 (if you report today)
+
+Possible compensation: Rs 17,000. Only if the bank finds you were negligent and the claim is genuine.
+It holds only if you report to your bank AND to 1930 in time.
+
+This is a rules-based estimate from public RBI text, not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now.
