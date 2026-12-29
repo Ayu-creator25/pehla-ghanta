@@ -1,0 +1,160 @@
+{
+  "name": "new_credit_card",
+  "about": "Credit card: shadow reversal date is added.",
+  "input": {
+    "txnDate": "2027-01-03",
+    "today": "2027-01-04",
+    "amountInr": 20000,
+    "bankType": "commercial",
+    "scenario": "coerced",
+    "accountKind": "credit_card_upto_5l",
+    "reportedToBankOn": "2027-01-04"
+  },
+  "output": {
+    "ok": true,
+    "engineVersion": "2026-12-29.1",
+    "regime": {
+      "id": "new_2027",
+      "source": {
+        "id": "RBI/2026-27/167",
+        "title": "Responsible Business Conduct Third Amendment Directions, 2026",
+        "date": "2026-06-24",
+        "applies": "electronic banking transactions on or after 2027-01-01"
+      }
+    },
+    "today": "Monday, 2027-01-04",
+    "transaction": "Sunday, 2027-01-03",
+    "scope": {
+      "inScope": true,
+      "note": ""
+    },
+    "verdict": {
+      "headline": "Counts as a fraudulent transaction under the new rules, even though you approved it.",
+      "classification": "fraudulent_ebt_coercion",
+      "detail": "The new definition covers a payment the customer made after approval was obtained under coercion or duress from a third party (para 4(15A)). The bank must examine and classify the complaint, and the burden of proving your liability is on the bank (76K). Whether it is treated as your negligence or not is the bank's call, so keep every detail and message.",
+      "windowOpen": true,
+      "reportedToBankOnTime": true,
+      "reportedTo1930OnTime": null
+    },
+    "deadlines": [
+      {
+        "id": "report_bank_1930",
+        "label": "Report to your bank AND to 1930 / cybercrime.gov.in",
+        "date": "2027-01-08",
+        "weekday": "Friday",
+        "daysLeft": 4,
+        "status": "open",
+        "basis": "5 calendar days from the date of the transaction. Count the transaction day as day 0 and do not wait for the last day.",
+        "ref": "76M, 76T(1)(b)"
+      },
+      {
+        "id": "bank_resolution",
+        "label": "Bank must answer your complaint by",
+        "date": "2027-02-18",
+        "weekday": "Thursday",
+        "daysLeft": 45,
+        "status": "open",
+        "basis": "At most 45 calendar days from the day the bank receives your complaint (domestic transaction).",
+        "ref": "76Q"
+      },
+      {
+        "id": "card_shadow_reversal",
+        "label": "Credit card shadow reversal due by",
+        "date": "2027-01-09",
+        "weekday": "Saturday",
+        "daysLeft": 5,
+        "status": "open",
+        "basis": "Within 5 calendar days of your notification, equal to the amount of the fraud.",
+        "ref": "76R"
+      }
+    ],
+    "compensation": {
+      "applies": true,
+      "conditionalOnReporting": true,
+      "estimateInr": 17000,
+      "formula": "85% of the net loss or Rs 25,000, whichever is less, once in a lifetime (RBI table treats a loss of Rs 29,412 or more as Rs 25,000).",
+      "netLossInr": 20000,
+      "conditions": [
+        {
+          "met": true,
+          "text": "You are an individual (a sole proprietor also counts)."
+        },
+        {
+          "met": true,
+          "text": "The gross loss is Rs 50,000 or less."
+        },
+        {
+          "met": true,
+          "text": "You have not taken this compensation before (once in a lifetime)."
+        },
+        {
+          "met": true,
+          "text": "The loss happened within one year of 1 Jan 2027 (para 76U)."
+        },
+        {
+          "met": true,
+          "text": "You report to the bank AND to 1930 or cybercrime.gov.in within 5 calendar days of the transaction."
+        },
+        {
+          "met": true,
+          "text": "Your bank is a commercial bank covered by these directions."
+        }
+      ],
+      "caveats": [
+        "It is meant for cases where the bank finds the customer was negligent (para 76T refers to 76N). If the bank finds a third-party breach or its own fault, you get zero liability and reversal instead, which is better.",
+        "The bank must find your loss bona fide, and you apply on the bank's form (Annex II(1)). The bank pays within 5 calendar days of that application.",
+        "If money is recovered later, the compensation is recalculated on the net loss."
+      ],
+      "ref": "76T, 76U, Annex II(1)"
+    },
+    "actions": [
+      {
+        "order": 1,
+        "title": "Call 1930 or file at cybercrime.gov.in",
+        "detail": "Report the fraud with the transaction ID, date, amount and the scammer's account or UPI ID. This is the step that lets banks try to hold the money, and it is required for the compensation above.",
+        "urgency": "now",
+        "ref": "76G, 76J, 76T(1)(b)"
+      },
+      {
+        "order": 2,
+        "title": "Report to your bank through its 24x7 channel",
+        "detail": "Say the transaction was fraudulent, ask it to block further debits and to give you the complaint number, date and time. Loss after you report is the bank's, not yours.",
+        "urgency": "now",
+        "ref": "76G, 76I, 76J, 76O"
+      },
+      {
+        "order": 3,
+        "title": "Ask for the credit card shadow reversal",
+        "detail": "The bank must give a provisional credit within 5 calendar days of your report.",
+        "urgency": "soon",
+        "ref": "76R"
+      },
+      {
+        "order": 4,
+        "title": "Keep the evidence",
+        "detail": "Screenshots of the messages, call logs, the UPI app history, the bank SMS alerts, and your complaint numbers.",
+        "urgency": "today",
+        "ref": "76I, 76K"
+      },
+      {
+        "order": 5,
+        "title": "Ask the bank for the small-value compensation form",
+        "detail": "If the bank is satisfied the complaint is genuine it must give you the application form (Annex II(1)). It needs your 1930 or portal complaint number.",
+        "urgency": "soon",
+        "ref": "76T(4), Annex II(1)"
+      },
+      {
+        "order": 6,
+        "title": "Report the scammer's number, if it was a call, SMS or WhatsApp",
+        "detail": "Sanchar Saathi 'Chakshu' (sancharsaathi.gov.in) takes reports of suspected fraud communication. Check the official site for the current steps.",
+        "urgency": "later",
+        "ref": "secondary source, check official site"
+      }
+    ],
+    "assumptions": [
+      "Day counting: the transaction day is day 0 and the 5 calendar days run from the date of the transaction (76M, 76T). The text does not say more, so do not wait for the last day."
+    ],
+    "warnings": [],
+    "disclaimer": "This is a rules-based estimate from public RBI text, not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "Each file holds an input for assessCase() with today pinned, and the exact output. tests/fixtures.test.mjs recomputes them, so they cannot drift from the engine.",
+  "cases": [
+    "new_coerced_window_open",
+    "new_reported_both_on_time",
+    "new_window_passed",
+    "new_loss_above_50000",
+    "new_recovered_net_loss_illustration",
+    "new_voluntary_payment",
+    "new_bank_type_out_of_scope",
+    "new_credit_card",
+    "old_third_party_within_3_working_days",
+    "old_4_to_7_working_days_savings_cap",
+    "refusal_future_date",
+    "refusal_bad_date_format"
+  ]
+}

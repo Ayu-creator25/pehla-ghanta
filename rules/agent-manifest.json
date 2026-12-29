@@ -1,0 +1,78 @@
+{
+  "brand": "Pehla Ghanta Rules Desk Assistant",
+  "networks": [
+    {
+      "name": "pehla_ghanta_rules",
+      "front_man": "rules_desk_assistant",
+      "hocon": "./pehla_ghanta_rules.network.json",
+      "description": "Ask which RBI rules apply to an online banking fraud, your report-by date, the small-value compensation estimate and where to report.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I lost 20,000 rupees on UPI on 3 January 2027 after a fake police call. What are my deadlines?",
+        "Which rules apply to a transaction on 29 December 2026?",
+        "How is the 25,000 rupee compensation worked out?",
+        "Where do I report the number that called me?",
+        "Is a payment I made willingly for a fake job covered?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Other sites may call this one: its reads return only public rules."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pehla_ghanta_rules",
+    "front_man": "rules_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pehla_ghanta_rules",
+        "front_man": "rules_desk_assistant",
+        "aliases": [
+          "pehla_ghanta_rules",
+          "rules_desk_assistant"
+        ],
+        "url": "pehla_ghanta_rules"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rules_summary",
+      "assess_case",
+      "get_reporting_steps"
+    ]
+  }
+}

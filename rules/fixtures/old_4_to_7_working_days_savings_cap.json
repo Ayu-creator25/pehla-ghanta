@@ -1,0 +1,115 @@
+{
+  "name": "old_4_to_7_working_days_savings_cap",
+  "about": "Old rules, reported on the 5th working day, savings account: liability capped at Rs 5,000.",
+  "input": {
+    "txnDate": "2026-12-29",
+    "today": "2027-01-05",
+    "amountInr": 20000,
+    "bankType": "commercial",
+    "scenario": "stolen_credentials",
+    "accountKind": "savings",
+    "reportedToBankOn": "2027-01-05"
+  },
+  "output": {
+    "ok": true,
+    "engineVersion": "2026-12-29.1",
+    "regime": {
+      "id": "old_pre2027",
+      "source": {
+        "id": "RBI/2025-26/170",
+        "title": "Responsible Business Conduct Directions, 2025 (updated 2026-10-01), paras 64-76",
+        "date": "2025-11-28",
+        "applies": "electronic banking transactions before 2027-01-01"
+      }
+    },
+    "today": "Tuesday, 2027-01-05",
+    "transaction": "Tuesday, 2026-12-29",
+    "scope": {
+      "inScope": true,
+      "note": ""
+    },
+    "verdict": {
+      "headline": "Third-party breach reported in 4 to 7 working days: you pay the lower of the amount and Rs 5,000 (68(2), Table 1).",
+      "classification": "old_rules",
+      "detail": "These are the rules for transactions before 1 January 2027. You did not give the day the bank's message came, so this assumes it came on the day you paid. The small-value compensation scheme does not exist for them.",
+      "likelyLiabilityInr": 5000,
+      "workingDaysUsed": 6,
+      "windowOpen": true
+    },
+    "deadlines": [
+      {
+        "id": "zero_liability_window",
+        "label": "Zero-liability reporting window ends (third-party breach)",
+        "date": "2027-01-01",
+        "weekday": "Friday",
+        "daysLeft": -4,
+        "status": "passed",
+        "basis": "Within 3 working days of receiving the bank's communication, not counting that day.",
+        "ref": "67(2), 71"
+      },
+      {
+        "id": "limited_liability_window",
+        "label": "Limited-liability window ends",
+        "date": "2027-01-06",
+        "weekday": "Wednesday",
+        "daysLeft": 1,
+        "status": "open",
+        "basis": "4 to 7 working days: you pay the lower of the transaction value and the cap for your account type. After 7, the bank's board-approved policy applies.",
+        "ref": "68(2), 69, 70"
+      },
+      {
+        "id": "shadow_reversal",
+        "label": "Bank's shadow reversal due by",
+        "date": "2027-01-18",
+        "weekday": "Monday",
+        "daysLeft": 13,
+        "status": "open",
+        "basis": "Within 10 working days of your notification, value-dated to the transaction date.",
+        "ref": "72"
+      },
+      {
+        "id": "bank_resolution",
+        "label": "Bank must resolve by",
+        "date": "2027-04-05",
+        "weekday": "Monday",
+        "daysLeft": 90,
+        "status": "open",
+        "basis": "At most 90 days from the complaint. If it cannot decide in 90 days, the compensation under 67 to 72 must be paid.",
+        "ref": "73"
+      }
+    ],
+    "compensation": null,
+    "actions": [
+      {
+        "order": 1,
+        "title": "Report to your bank now through its 24x7 channel",
+        "detail": "Get the complaint number. Loss after you report is the bank's.",
+        "urgency": "now",
+        "ref": "66, 68(1)"
+      },
+      {
+        "order": 2,
+        "title": "Call 1930 or file at cybercrime.gov.in",
+        "detail": "Banks are told to advise customers to do this at the earliest. It also helps trace and hold the money.",
+        "urgency": "now",
+        "ref": "secondary source, check official site"
+      },
+      {
+        "order": 3,
+        "title": "Keep the evidence",
+        "detail": "Messages, call logs, UPI history, bank alerts and complaint numbers.",
+        "urgency": "today",
+        "ref": "66"
+      }
+    ],
+    "assumptions": [
+      "You did not give the day you received the bank's message about the transaction, so the day of the transaction is used. The old rules count from the day you received the bank's communication (para 67, 71).",
+      "Working days follow your home branch. We assume Monday to Saturday except Sundays and the 2nd and 4th Saturdays, with no local holidays, so treat these dates as estimates."
+    ],
+    "warnings": [
+      "If the bank finds you shared a PIN, OTP or password, that is customer negligence: you bear the whole loss until you report, and the bank bears loss after your report (68(1)).",
+      "Today is after 1 January 2027, but a transaction before that date stays under the old rules."
+    ],
+    "disclaimer": "This is a rules-based estimate from public RBI text, not legal advice and not a government service. Your bank decides how your case is classified. If you lost money, call 1930 now."
+  }
+}
