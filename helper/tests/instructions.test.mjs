@@ -12,3 +12,8 @@ test("the assistant is told never to say liability is zero", () => {
 test("the request to the desk starts with what happened", () => {
   assert.match(network, /Begin every request to the Rules Desk with what happened/);
 });
+
+test("the helper keeps the dates and says when a reply was cut off", () => {
+  assert.match(network, /Copy every date in the Rules Desk's reply/);
+  assert.match(network, /say it was cut off/);
+});
