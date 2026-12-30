@@ -33,7 +33,7 @@ export const DESK_HI = {
   "Within 5 calendar days of your notification, equal to the amount of the fraud.": "आपके बताने के 5 कैलेंडर दिन के अंदर, धोखाधड़ी की रकम के बराबर।",
   "Zero-liability reporting window ends (third-party breach)": "कोई नुकसान न भरने (zero liability) के लिए शिकायत का समय खत्म (जब गलती किसी तीसरे पक्ष की हो)",
   "Within 3 working days of receiving the bank's communication, not counting that day.": "बैंक का मैसेज मिलने के 3 कामकाजी दिनों के अंदर। मैसेज वाला दिन नहीं गिना जाता।",
-  "Limited-liability window ends": "सीमित नुकसान (limited liability) वाला समय खत्म",
+  "Limited-liability window ends (third-party breach)": "सीमित नुकसान (limited liability) वाला समय खत्म (जब गलती किसी तीसरे पक्ष की हो)",
   "4 to 7 working days: you pay the lower of the transaction value and the cap for your account type. After 7, the bank's board-approved policy applies.": "4 से 7 कामकाजी दिन: लेन-देन की रकम और आपके खाते की तय सीमा में से जो कम हो, वह आपको भरना होता है। 7 दिन के बाद बैंक के बोर्ड की मंज़ूर नीति लागू होती है।",
   "Bank's shadow reversal due by": "बैंक की अस्थायी वापसी (shadow reversal) इस तारीख तक होनी चाहिए",
   "Shadow reversal, if you report today, by": "अगर आप आज शिकायत करें, तो अस्थायी वापसी (shadow reversal) इस तारीख तक होनी चाहिए",
@@ -55,6 +55,8 @@ export const DESK_HI = {
   "Tell the bank and 1930 exactly what happened. The bank must register your complaint, give you a complaint number and examine it (76I, 76K).": "बैंक और 1930 को ठीक-ठीक बताएँ कि क्या हुआ। बैंक को आपकी शिकायत दर्ज करनी होती है, शिकायत नंबर देना होता है और जाँच करनी होती है (76I, 76K)।",
 
   // Verdicts, old rules
+  "Not sure how it happened: under the old rules it depends on who was at fault. The bank decides. Report now.": "पक्का नहीं कि यह कैसे हुआ: पुराने नियमों में यह इस पर निर्भर है कि गलती किसकी थी। फ़ैसला बैंक करता है। अभी शिकायत करें।",
+  "These are the rules for transactions before 1 January 2027, and the small-value compensation scheme does not exist for them. If the bank finds a third-party breach, how soon you report changes what you may have to pay (67(2), 68(2)). If it finds you shared a PIN or OTP, you bear the loss until you report (68(1)).": "ये 1 जनवरी 2027 से पहले के लेन-देन के नियम हैं, और इन पर छोटी रकम के मुआवज़े की योजना नहीं है। अगर बैंक माने कि गड़बड़ी किसी तीसरे पक्ष की थी, तो आपको कितना भरना पड़ सकता है यह इस पर निर्भर है कि आपने कितनी जल्दी बताया (67(2), 68(2))। अगर बैंक माने कि आपने PIN या OTP बताया था, तो शिकायत करने तक का नुकसान आपका होता है (68(1))।",
   "Bank fault: zero liability whether or not you report (67(1)).": "बैंक की गलती: आप शिकायत करें या न करें, आपको कोई नुकसान नहीं भरना होता (67(1))।",
   "Third-party breach reported within 3 working days: zero liability (67(2)).": "तीसरे पक्ष की गड़बड़ी (न बैंक की गलती, न आपकी) और 3 कामकाजी दिनों के अंदर शिकायत: आपको कोई नुकसान नहीं भरना होता (67(2))।",
   "Reported after 7 working days: the bank's board-approved policy decides (69).": "7 कामकाजी दिनों के बाद शिकायत: फ़ैसला बैंक के बोर्ड की मंज़ूर नीति से होता है (69)।",
