@@ -1,4 +1,4 @@
-# Rules Desk contract (v1, engine 2026-12-29.1)
+# Rules Desk contract (v1, engine 2026-12-30.1)
 
 This is the interface between the **Rules Desk** (`rules/`) and anything that asks it: the Helper site, other agent sites, tests and other AI models. **Frozen.** Change it only through `docs/CHANGE_REQUESTS.md` (see HANDOFF.md, section 9). The fixtures in `fixtures/` are generated from the real engine and checked by `tests/fixtures.test.mjs`.
 
@@ -80,7 +80,7 @@ Output:
 ```json
 {
   "ok": true,
-  "engineVersion": "2026-12-29.1",
+  "engineVersion": "2026-12-30.1",
   "regime": {
     "id": "new_2027",
     "source": {

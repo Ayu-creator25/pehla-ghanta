@@ -1,7 +1,7 @@
 // Pehla Ghanta rules engine. Plain code, no network, no LLM. Every rule cites the RBI paragraph it comes from.
 // Sources read in full: RBI/2026-27/167 (Third Amendment Directions, 24 Jun 2026, applies to transactions on or after 1 Jan 2027)
 // and RBI/2025-26/170 (Responsible Business Conduct Directions 2025, updated 1 Oct 2026), paragraphs 64-76, for earlier transactions.
-export const ENGINE_VERSION = "2026-12-29.1";
+export const ENGINE_VERSION = "2026-12-30.1";
 export const NEW_REGIME_START = "2027-01-01";
 export const SOURCES = {
   new: { id: "RBI/2026-27/167", title: "Responsible Business Conduct Third Amendment Directions, 2026", date: "2026-06-24", applies: "electronic banking transactions on or after 2027-01-01" },
@@ -172,7 +172,7 @@ export function assessCase(input) {
     assumptions.push("Working days follow your home branch. We assume Monday to Saturday except Sundays and the 2nd and 4th Saturdays, with no local holidays, so treat these dates as estimates.");
     const z3 = nthWorkingDayAfter(alertDay, 3), z7 = nthWorkingDayAfter(alertDay, 7);
     deadlines.push(deadline("zero_liability_window", "Zero-liability reporting window ends (third-party breach)", z3, today, "Within 3 working days of receiving the bank's communication, not counting that day.", "67(2), 71"));
-    deadlines.push(deadline("limited_liability_window", "Limited-liability window ends", z7, today, "4 to 7 working days: you pay the lower of the transaction value and the cap for your account type. After 7, the bank's board-approved policy applies.", "68(2), 69, 70"));
+    deadlines.push(deadline("limited_liability_window", "Limited-liability window ends (third-party breach)", z7, today, "4 to 7 working days: you pay the lower of the transaction value and the cap for your account type. After 7, the bank's board-approved policy applies.", "68(2), 69, 70"));
     const complaintDate = reportedBank ?? today;
     deadlines.push(deadline("shadow_reversal", reportedBank ? "Bank's shadow reversal due by" : "Shadow reversal, if you report today, by", nthWorkingDayAfter(complaintDate, 10), today, "Within 10 working days of your notification, value-dated to the transaction date.", "72"));
     deadlines.push(deadline("bank_resolution", reportedBank ? "Bank must resolve by" : "Bank must resolve, if you report today, by", addDays(complaintDate, 90), today, "At most 90 days from the complaint. If it cannot decide in 90 days, the compensation under 67 to 72 must be paid.", "73"));
@@ -183,13 +183,14 @@ export function assessCase(input) {
     const wdUsed = workingDaysBetween(alertDay, reportedOn);
     let liability, tier;
     if (i.scenario === "bank_fault") { liability = 0; tier = "Bank fault: zero liability whether or not you report (67(1))."; }
-    else if (i.scenario === "stolen_credentials" || i.scenario === "unsure") {
+    else if (i.scenario === "unsure") { liability = null; tier = "Not sure how it happened: under the old rules it depends on who was at fault. The bank decides. Report now."; }
+    else if (i.scenario === "stolen_credentials") {
       if (wdUsed <= 3) { liability = 0; tier = "Third-party breach reported within 3 working days: zero liability (67(2))."; }
       else if (wdUsed <= 7) { liability = Math.min(i.amountInr, capInr); tier = `Third-party breach reported in 4 to 7 working days: you pay the lower of the amount and Rs ${capInr.toLocaleString("en-IN")} (68(2), Table 1).`; }
       else { liability = null; tier = "Reported after 7 working days: the bank's board-approved policy decides (69)."; }
-      if (i.scenario === "stolen_credentials") warnings.push("If the bank finds you shared a PIN, OTP or password, that is customer negligence: you bear the whole loss until you report, and the bank bears loss after your report (68(1)).");
+      warnings.push("If the bank finds you shared a PIN, OTP or password, that is customer negligence: you bear the whole loss until you report, and the bank bears loss after your report (68(1)).");
     } else { liability = null; tier = "The old rules (paragraphs 64 to 76) do not say how to treat a payment you approved under pressure or made willingly. The bank decides. Report now."; }
-    verdict = { headline: tier, classification: "old_rules", detail: !i.alertReceivedOn && (i.scenario === "stolen_credentials" || i.scenario === "unsure") ? "These are the rules for transactions before 1 January 2027. You did not give the day the bank's message came, so this assumes it came on the day you paid. The small-value compensation scheme does not exist for them." : "These are the rules for transactions before 1 January 2027. The small-value compensation scheme does not exist for them.", likelyLiabilityInr: liability, workingDaysUsed: wdUsed, windowOpen: today <= z7 };
+    verdict = { headline: tier, classification: "old_rules", detail: i.scenario === "unsure" ? "These are the rules for transactions before 1 January 2027, and the small-value compensation scheme does not exist for them. If the bank finds a third-party breach, how soon you report changes what you may have to pay (67(2), 68(2)). If it finds you shared a PIN or OTP, you bear the loss until you report (68(1))." : !i.alertReceivedOn && i.scenario === "stolen_credentials" ? "These are the rules for transactions before 1 January 2027. You did not give the day the bank's message came, so this assumes it came on the day you paid. The small-value compensation scheme does not exist for them." : "These are the rules for transactions before 1 January 2027. The small-value compensation scheme does not exist for them.", likelyLiabilityInr: liability, workingDaysUsed: wdUsed, windowOpen: today <= z7 };
     if (fmt(today) >= NEW_REGIME_START) warnings.push("Today is after 1 January 2027, but a transaction before that date stays under the old rules.");
     actions.push({ order: 1, title: "Report to your bank now through its 24x7 channel", detail: "Get the complaint number. Loss after you report is the bank's.", urgency: "now", ref: "66, 68(1)" });
     actions.push({ order: 2, title: "Call 1930 or file at cybercrime.gov.in", detail: "Banks are told to advise customers to do this at the earliest. It also helps trace and hold the money.", urgency: "now", ref: "secondary source, check official site" });

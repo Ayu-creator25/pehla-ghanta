@@ -152,3 +152,13 @@ test("old rules: no negligence claim for an approved payment, and an assumed ale
   assert.doesNotMatch(assessCase({ ...base, scenario: "coerced" }).verdict.headline, /negligence/i);
   assert.match(assessCase({ ...base, scenario: "stolen_credentials" }).verdict.detail, /assumes/);
 });
+
+test("old rules: not sure how it happened gives no liability figure (CR-3)", () => {
+  for (const today of ["2026-12-30", "2027-01-05"]) {
+    const r = assessCase({ txnDate: "2026-12-29", today, amountInr: 20000, bankType: "commercial", scenario: "unsure" });
+    assert.equal(r.verdict.likelyLiabilityInr, null);
+    assert.doesNotMatch(r.verdict.headline, /zero/i);
+    assert.match(r.verdict.headline, /bank decides/);
+    assert.match(r.deadlines.find((d) => d.id === "limited_liability_window").label, /third-party breach/);
+  }
+});
