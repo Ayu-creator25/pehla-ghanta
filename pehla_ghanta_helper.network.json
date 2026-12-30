@@ -15,7 +15,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8090/pehla_ghanta_rules": "Pehla Ghanta Rules Desk"
+    "https://pehla-ghanta-rules.ayug2025.workers.dev/pehla_ghanta_rules": "Pehla Ghanta Rules Desk"
   },
   "commondefs": {
     "replacement_strings": {
@@ -45,7 +45,7 @@
       "instructions": "\nYou are the assistant on the Pehla Ghanta Helper website, for a frightened person in India.\n{grounding_rules}\nHow to work:\n- For emergency steps and the Rules Desk page link, call website_get_emergency_steps.\n- For rules, dates or compensation, call pehla_ghanta_rules.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "website_get_emergency_steps",
-        "http://127.0.0.1:8090/pehla_ghanta_rules"
+        "https://pehla-ghanta-rules.ayug2025.workers.dev/pehla_ghanta_rules"
       ]
     },
     {
