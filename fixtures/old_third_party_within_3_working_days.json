@@ -11,7 +11,7 @@
   },
   "output": {
     "ok": true,
-    "engineVersion": "2026-12-29.1",
+    "engineVersion": "2026-12-30.1",
     "regime": {
       "id": "old_pre2027",
       "source": {
@@ -48,7 +48,7 @@
       },
       {
         "id": "limited_liability_window",
-        "label": "Limited-liability window ends",
+        "label": "Limited-liability window ends (third-party breach)",
         "date": "2027-01-06",
         "weekday": "Wednesday",
         "daysLeft": 7,

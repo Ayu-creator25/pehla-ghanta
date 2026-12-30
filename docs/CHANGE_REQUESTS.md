@@ -11,6 +11,9 @@ Anyone who needs a change outside their own files writes it here (or in the hand
 
 ## Done
 
+### CR-3 (2026-12-30, approved by the owner)
+Old rules, scenario `unsure`: no longer gives a liability of 0 or a cap; the verdict says it depends on who was at fault and the bank decides. The 4 to 7 day date label now says "(third-party breach)". Engine 2026-12-30.1, fixtures regenerated. No field or action changed. New Hindi lines need review.
+
 ### CR-2 (2026-12-29, approved by the owner)
 Fixes from QA_REPORT_GPT-6: old rules now out of scope for excluded bank types; no "usually negligence" claim; says when the alert date is assumed; negligence condition shown with the estimate; full Table 1 wording. Sentences changed, data shape unchanged. Engine 2026-12-29.1, fixtures regenerated.
 
