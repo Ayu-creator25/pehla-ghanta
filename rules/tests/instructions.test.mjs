@@ -13,3 +13,7 @@ test("the desk does not guess how it happened", () => {
   assert.match(network, /Never guess stolen_credentials/);
   assert.match(network, /result\.verdict\.headline/);
 });
+
+test("the desk puts the dates first and stays short", () => {
+  assert.match(network, /Put the deadlines straight after the headline/);
+});
