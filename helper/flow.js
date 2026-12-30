@@ -1,7 +1,7 @@
 // Asks the Rules Desk, only after consent. The Helper holds no RBI rules of its own.
 import { ActionBridgeClient } from "./runtime/action-transport.js";
 
-export const DESK = "http://127.0.0.1:8090";
+export const DESK = "https://pehla-ghanta-rules.ayug2025.workers.dev";
 export const FIELDS = ["txnDate", "amountInr", "bankType", "scenario", "accountKind", "reportedToBankOn",
   "reportedTo1930On", "alertReceivedOn", "recoveredInr", "isIndividual", "priorCompensation"];
 

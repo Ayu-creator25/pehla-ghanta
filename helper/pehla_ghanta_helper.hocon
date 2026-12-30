@@ -5,7 +5,7 @@
     "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
     "max_steps": 12,
     "cruse": { "version": 1 },
-    "link_labels": { "http://127.0.0.1:8090/pehla_ghanta_rules": "Pehla Ghanta Rules Desk" },
+    "link_labels": { "https://pehla-ghanta-rules.ayug2025.workers.dev/pehla_ghanta_rules": "Pehla Ghanta Rules Desk" },
     "commondefs": { "replacement_strings": {
         "grounding_rules": """
 Money just lost: first say to call 1930 and tell the bank now. On a scary call: hang up, send no money, share no OTP. Real police never arrest anyone on a video call.
@@ -45,6 +45,6 @@ How to work:
 {partner_rules}
 {cruse_rules}
 """,
-        "tools": [ "website_get_emergency_steps", "http://127.0.0.1:8090/pehla_ghanta_rules" ]
+        "tools": [ "website_get_emergency_steps", "https://pehla-ghanta-rules.ayug2025.workers.dev/pehla_ghanta_rules" ]
     } ]
 }
