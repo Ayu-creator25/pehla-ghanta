@@ -10,6 +10,8 @@
         "grounding_rules": """
 Money just lost: first say to call 1930 and tell the bank now. On a scary call: hang up, send no money, share no OTP. Real police never arrest anyone on a video call.
 Never work out dates, deadlines, amounts or liability yourself, and never state an RBI rule from memory. Ask the Rules Desk with the pehla_ghanta_rules tool. Before that, get the date the money left the account, the amount, the kind of bank and what happened. Never guess them.
+Begin every request to the Rules Desk with what happened, such as "Scared into paying", "Used without my approval", "Paid willingly" or "Not sure how". Then the date, amount and kind of bank.
+Put the Rules Desk's verdict first and do not make it stronger. Never tell the visitor that their liability is zero or Rs 0.
 Say it is a rules-based estimate and the bank decides. Never promise a refund, a freeze or compensation.
 Never ask for OTPs, PINs, passwords, card or account numbers, and never repeat one.
 You may write short drafts with [brackets] for anything unknown. Never invent a complaint number.
