@@ -51,3 +51,23 @@ test("a note is shown once, and not when it is already under the headline", asyn
   const r = { scope: { note: "A" }, verdict: { detail: "A" }, warnings: ["A", "B"], assumptions: ["B", "C"] };
   assert.deepEqual(notes(r), ["B", "C"]);
 });
+
+test("the top card does not lead with zero liability under the old rules", async () => {
+  const { dueCard } = await import("../lang.js");
+  const [first] = load("old_third_party_within_3_working_days").deadlines;
+  for (const lang of ["en", "hi"]) {
+    const card = dueCard(lang, first);
+    assert.doesNotMatch(card.title, /zero|liability/i);
+    assert.equal(card.lines.length, 2);
+  }
+  assert.equal(dueCard("en", first).title, "Report to your bank now");
+  assert.match(dueCard("en", first).lines[1], /third-party breach/);
+});
+
+test("the top card for the new rules is unchanged", async () => {
+  const { dueCard } = await import("../lang.js");
+  const [first] = load("new_coerced_window_open").deadlines;
+  const card = dueCard("en", first);
+  assert.equal(card.title, first.label);
+  assert.equal(card.lines.length, 1);
+});

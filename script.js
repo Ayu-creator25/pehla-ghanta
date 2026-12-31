@@ -1,8 +1,8 @@
 // The Helper's screens. Text is always set as text, never HTML.
-import { RulesDeskClient, DESK, DETAIL_KEYS, draftDetails, niceDate } from "./flow.js";
+import { RulesDeskClient, DESK, DETAIL_KEYS, draftDetails } from "./flow.js";
 import { buildDrafts } from "./drafts.js";
 import { t } from "./i18n.js";
-import { deskText, actionText, notes } from "./lang.js";
+import { deskText, actionText, notes, dueCard } from "./lang.js";
 
 let lang = "en";
 let current = () => start(); // redraws the screen in view, for the language switch
@@ -116,8 +116,8 @@ function result(r, sent) {
   const first = r.deadlines[0];
   if (first) {
     const box = el("section", "", { className: "due" });
-    box.append(el("h2", D(first.label)), el("p", first.status === "passed" ? `${niceDate(first.date, lang)} (${D(first.weekday)}). ${T("steps")}`
-      : T("days", { date: niceDate(first.date, lang), weekday: D(first.weekday), days: first.daysLeft })));
+    const due = dueCard(lang, first);
+    box.append(el("h2", due.title), ...due.lines.map((line) => el("p", line)));
     nodes.push(box);
   }
   nodes.push(el("h2", D(r.verdict.headline)), el("p", D(r.verdict.detail)));
