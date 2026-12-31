@@ -71,3 +71,12 @@ test("the top card for the new rules is unchanged", async () => {
   assert.equal(card.title, first.label);
   assert.equal(card.lines.length, 1);
 });
+
+test("every line on the consent card says what it answers", async () => {
+  const { consentLines } = await import("../lang.js");
+  const answers = { txnDate: "2026-12-29", amountInr: 20000, bankType: "unsure", scenario: "unsure" };
+  const lines = consentLines("en", answers);
+  assert.equal(lines[2], "Your bank: I am not sure");
+  assert.equal(lines[3], "What happened: I am not sure");
+  assert.ok(consentLines("hi", answers).every((line) => line.includes(": ")));
+});

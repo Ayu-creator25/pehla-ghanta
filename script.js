@@ -2,7 +2,7 @@
 import { RulesDeskClient, DESK, DETAIL_KEYS, draftDetails } from "./flow.js";
 import { buildDrafts } from "./drafts.js";
 import { t } from "./i18n.js";
-import { deskText, actionText, notes, dueCard } from "./lang.js";
+import { deskText, actionText, notes, dueCard, consentLines } from "./lang.js";
 
 let lang = "en";
 let current = () => start(); // redraws the screen in view, for the language switch
@@ -61,6 +61,7 @@ function form(error) {
     field("date", "txnDate", el("input", "", { type: "date", max: today })),
     field("amount", "amountInr", el("input", "", { type: "number", min: 1, step: "any", inputMode: "decimal" })),
     field("bank", "bankType", select(["commercial", "small_finance", "payments", "regional_rural", "local_area", "cooperative", "unsure"])),
+    el("p", T("bankHint")),
     field("what", "scenario", select(["coerced", "stolen_credentials", "bank_fault", "voluntary", "unsure"])),
     el("button", T("next"), { className: "big" }),
   );
@@ -76,7 +77,7 @@ function form(error) {
 function consent() {
   current = consent;
   show(el("p", T("consent", { desk: DESK })),
-    list([`${T("date")}: ${answers.txnDate}`, `${T("amount")}: ${answers.amountInr}`, T(answers.bankType), T(answers.scenario)]),
+    list(consentLines(lang, answers)),
     button("agree", check, "big"),
     button("notNow", notNow),
     button("back", () => form()));
@@ -121,6 +122,7 @@ function result(r, sent) {
     nodes.push(box);
   }
   nodes.push(el("h2", D(r.verdict.headline)), el("p", D(r.verdict.detail)));
+  if (sent.bankType === "unsure") nodes.push(el("p", T("bankUnsure"), { className: "warn" }));
   const c = r.compensation;
   if (c) {
     nodes.push(el("h3", T("money")), el("p", c.applies ? T("estimate", { amount: c.estimateInr.toLocaleString("en-IN") }) : T("noMoney")));
