@@ -11,6 +11,11 @@ main:focus { outline: none; }
 #app summary { font-weight: 600; cursor: pointer; }
 #app button + button { margin-left: .5rem; }
 #app button.big + button { margin-left: 0; }
+#app a.call { display: flex; align-items: center; justify-content: center; margin: .6rem 0; border-radius: .5rem; font-size: 1.25rem; text-decoration: none; }
+#app button.listen { background: transparent; color: inherit; border: 2px solid #0b5d8a; }
+#app ol { padding-left: 1.4rem; font-size: 1.1rem; }
+#app ol li { margin: .6rem 0; }
+
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
 .assistant { margin-top: 48px; }
 
