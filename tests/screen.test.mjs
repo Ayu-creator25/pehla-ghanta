@@ -80,3 +80,8 @@ test("every line on the consent card says what it answers", async () => {
   assert.equal(lines[3], "What happened: I am not sure");
   assert.ok(consentLines("hi", answers).every((line) => line.includes(": ")));
 });
+
+test("no bank's name is shown on screen (contest video rule)", async () => {
+  const { STRINGS } = await import("../i18n.js");
+  assert.doesNotMatch(JSON.stringify(STRINGS), /SBI|HDFC|ICICI/);
+});
