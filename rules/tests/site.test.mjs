@@ -148,3 +148,8 @@ test("the real runtime registry accepts every page and bridge action, and runs t
   assert.equal(out.ok, true);
   assert.equal(out.deadlines[0].date, "2027-01-08");
 });
+
+test("the page names no bank (contest video rule)", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.doesNotMatch(readFileSync(new URL("../index.html", import.meta.url), "utf8"), /SBI|HDFC|ICICI/);
+});
