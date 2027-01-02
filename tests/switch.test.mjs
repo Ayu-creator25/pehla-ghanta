@@ -43,6 +43,13 @@ test("switching keeps typed words and shows Hindi", async () => {
   assert.match(words(), /8 जनवरी 2027 \(शुक्रवार\)/);
   assert.match(words(), /नए नियमों में/);
   assert.match(words(), /शिकायत करें। /);
+  const at = (test_) => [...app.all()].findIndex(test_);
+  const call = find((n) => n.href === "tel:1930");
+  assert.ok(call, "a button that dials 1930");
+  assert.ok(at((n) => n.textContent === "अभी ये 3 काम करें") < at((n) => /नए नियमों में/.test(n.textContent)), "steps come before the rules");
+  const why = find((n) => n.tag === "details");
+  assert.ok([...why.all()].some((n) => /पैरा|\(4\(15A\)\)|4\(15A\)/.test(n.textContent)), "paragraph numbers are folded under Why");
+  assert.ok(![...why.all()].some((n) => /₹17,000/.test(n.textContent)) && /₹17,000/.test(words()), "the estimate stays in view");
   await press("तैयार संदेश");
   input("fullName").value = "Test Person";
   switcher.onclick();

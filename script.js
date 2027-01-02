@@ -2,6 +2,7 @@
 import { RulesDeskClient, DESK, DETAIL_KEYS, draftDetails } from "./flow.js";
 import { buildDrafts } from "./drafts.js";
 import { t } from "./i18n.js";
+import { canSpeak, hush, readAloud } from "./speak.js";
 import { deskText, actionText, notes, dueCard, consentLines } from "./lang.js";
 
 let lang = "en";
@@ -22,7 +23,27 @@ function el(tag, text, props = {}) {
 const button = (key, onclick, className = "") => el("button", T(key), { type: "button", onclick, className });
 const list = (items) => { const ul = el("ul"); ul.append(...items.map((i) => el("li", i))); return ul; };
 
+const callLink = () => el("a", T("callButton"), { href: "tel:1930", className: "big call" });
+
+/** A Listen / Stop button, or nothing if this browser cannot speak. */
+function listen(lines) {
+  if (!canSpeak()) return [];
+  const note = el("p", "", { role: "status" });
+  let turn = 0;
+  const node = button("listen", () => {
+    const mine = ++turn;
+    if (node.textContent === T("stop")) {
+      hush();
+      node.textContent = T("listen");
+    } else if (readAloud(lines, lang, () => { if (mine === turn) node.textContent = T("listen"); })) {
+      node.textContent = T("stop");
+    } else note.textContent = T("noVoice");
+  }, "big listen");
+  return [node, note];
+}
+
 function show(...nodes) {
+  hush();
   const app = document.querySelector("#app");
   app.replaceChildren(...nodes);
   app.focus();
@@ -35,7 +56,7 @@ function start() {
 
 function safety(key) {
   current = () => safety(key);
-  show(el("h2", T(key)), button("left", () => form(), "big"), button("back", start));
+  show(el("h2", T(key)), ...listen([T(key)]), button("left", () => form(), "big"), callLink(), button("back", start));
 }
 
 function field(labelKey, name, control) {
@@ -111,29 +132,41 @@ function failed(error) {
     button("retry", check, "big"), button("back", consent));
 }
 
+// What to do comes first; the rules behind it are folded under "Why?".
 function result(r, sent) {
   current = () => result(r, sent);
-  const nodes = [];
+  const steps = ["step1", "step2", "step3"].map((key) => T(key));
+  const ol = el("ol");
+  ol.append(...steps.map((step) => el("li", step)));
   const first = r.deadlines[0];
-  if (first) {
+  const due = first ? dueCard(lang, first) : null;
+  const spoken = [T("nowTitle"), ...steps, T("noMore"), ...(due ? [due.title, ...due.lines] : [])];
+  const nodes = [el("h2", T("nowTitle")), ol, el("p", T("noMore"), { className: "warn" }), callLink(), ...listen(spoken)];
+  if (due) {
     const box = el("section", "", { className: "due" });
-    const due = dueCard(lang, first);
     box.append(el("h2", due.title), ...due.lines.map((line) => el("p", line)));
     nodes.push(box);
   }
-  nodes.push(el("h2", D(r.verdict.headline)), el("p", D(r.verdict.detail)));
+  nodes.push(button("drafts", () => drafts(r, sent), "big"), el("h3", D(r.verdict.headline)));
+  // A bank this tool does not cover, and any warning, must not be folded away.
+  const inScope = r.scope.inScope;
+  const loud = new Set([inScope ? "" : r.scope.note, ...r.warnings].filter((x) => x && x !== r.verdict.detail));
+  if (!inScope) nodes.push(el("p", D(r.verdict.detail)));
+  nodes.push(...[...loud].map((line) => el("p", D(line), { className: "warn" })));
   if (sent.bankType === "unsure") nodes.push(el("p", T("bankUnsure"), { className: "warn" }));
+  const why = el("details");
+  why.append(el("summary", T("why")));
+  if (inScope) why.append(el("p", D(r.verdict.detail)));
   const c = r.compensation;
   if (c) {
     nodes.push(el("h3", T("money")), el("p", c.applies ? T("estimate", { amount: c.estimateInr.toLocaleString("en-IN") }) : T("noMoney")));
     if (c.applies && c.conditionalOnReporting) nodes.push(el("p", T("onlyIf"), { className: "warn" }));
-    nodes.push(list([...c.conditions.map((x) => `${x.met ? "✓" : "✗"} ${D(x.text)}`), ...c.caveats.map(D)]));
+    why.append(el("h3", T("money")), list([...c.conditions.map((x) => `${x.met ? "✓" : "✗"} ${D(x.text)}`), ...c.caveats.map(D)]));
   }
-  nodes.push(el("h3", T("todo")), list(r.actions.map((a) => actionText(lang, a))),
-    button("drafts", () => drafts(r, sent), "big"));
-  const lines = notes(r);
-  if (lines.length) nodes.push(el("h3", T("notes")), list(lines.map(D)));
-  nodes.push(el("p", D(r.disclaimer)), button("again", start));
+  why.append(el("h3", T("todo")), list(r.actions.map((a) => actionText(lang, a))));
+  const lines = notes(r).filter((line) => !loud.has(line));
+  if (lines.length) why.append(el("h3", T("notes")), list(lines.map(D)));
+  nodes.push(why, el("p", D(r.disclaimer)), button("again", start));
   show(...nodes);
 }
 
